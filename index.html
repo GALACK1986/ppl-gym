@@ -85,13 +85,13 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:
 
 <div class="shell">
 <aside class="sidebar">
-<section class="box"><div class="sessionTitle"><span class="ico">💪</span><span id="sideDay">D1 EMPUJE · BOMBEO</span></div><div class="focus" id="sideFocus"></div><div class="statline"><span>Series completadas</span><b id="sSets">0</b></div><div class="statline"><span>Repeticiones</span><b id="sReps">0</b></div><div class="statline"><span>Volumen total</span><b id="sVol">0 kg</b></div></section>
+<section class="box"><div class="sessionTitle"><span class="ico">💪</span><span id="sideDay">D1 Pectoral · dorsal amplitud</span></div><div class="focus" id="sideFocus"></div><div class="statline"><span>Series completadas</span><b id="sSets">0</b></div><div class="statline"><span>Repeticiones</span><b id="sReps">0</b></div><div class="statline"><span>Volumen total</span><b id="sVol">0 kg</b></div></section>
 <section class="box"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><b>Sesión actual</b><span id="date"></span></div><button class="save" onclick="saveSession()">▣ Guardar sesión</button></section>
 <section id="sideDays"></section>
 <section class="box"><b style="font-size:16px">Progresión</b><div class="tip">Compara cada serie con tu sesión anterior.</div><div class="tip">Usa “Copiar anterior” para cargar pesos/reps.</div><div class="tip">PR detectados automáticamente por carga y volumen.</div></section>
 </aside>
 <main class="main">
-<section class="plan"><label>Plan de entrenamiento<select id="planSelect"><option value="hipertrofia">Hipertrofia 1</option><option value="bombeo">Bombeo · 5 días</option></select></label><details><summary>Crear rutina</summary><form id="planEditor"><label>Nombre del plan<input name="planName" maxlength="40" pattern="[A-Za-zÀ-ÿ0-9 ._-]+" required></label><label>Día<input type="number" name="trainingDay" min="1" max="7" value="1" required></label><label>Ejercicio<select name="exercise"></select></label><label>Series<input type="number" name="series" min="1" max="30" value="3" required></label><label>Repeticiones<input name="target" pattern="[0-9]+([–-][0-9]+)*" value="10–12" required></label><label>Descanso (s)<input name="pause" type="number" min="0" max="900" value="90" required></label><button>Añadir ejercicio</button><ol></ol><button type="button" id="undoMove">Quitar último</button><button type="button" id="finishPlan">Guardar y activar</button></form></details><h1 id="routineDayTitle"></h1><label>Ejercicio<select id="moveSelect"></select></label><details id="extras"><summary>Abdomen y gemelos · complementos del plan</summary><p>Martes, jueves y sábado: 5 rondas al fallo de crunch con peso, elevación de piernas rectas y crunch en banco declinado.</p><p>Gemelo de pie: 3 series de 10 completas + 10 medias + 10 s abajo. En prensa o sentado: 2 series de 100, pausas de hasta 10 s. De pie con 0–10 kg: 4 series, cada una con 3 bloques de 10 repeticiones + 10 s arriba.</p></details></section>
+<section class="plan"><label>Plan de entrenamiento<select id="planSelect"><option value="hipertrofia">Hipertrofia 1</option></select></label><details><summary>Crear rutina</summary><form id="planEditor"><label>Nombre del plan<input name="planName" maxlength="40" pattern="[A-Za-zÀ-ÿ0-9 ._-]+" required></label><label>Día<input type="number" name="trainingDay" min="1" max="7" value="1" required></label><label>Ejercicio<select name="exercise"></select></label><label>Series<input type="number" name="series" min="1" max="30" value="3" required></label><label>Repeticiones<input name="target" pattern="[0-9]+([–-][0-9]+)*" value="10–12" required></label><label>Descanso (s)<input name="pause" type="number" min="0" max="900" value="90" required></label><button>Añadir ejercicio</button><ol></ol><button type="button" id="undoMove">Quitar último</button><button type="button" id="finishPlan">Guardar y activar</button></form></details><h1 id="routineDayTitle"></h1><label>Ejercicio<select id="moveSelect"></select></label><details id="extras"><summary>Abdomen y gemelos · complementos del plan</summary><p>Martes, jueves y sábado: 5 rondas al fallo de crunch con peso, elevación de piernas rectas y crunch en banco declinado.</p><p>Gemelo de pie: 3 series de 10 completas + 10 medias + 10 s abajo. En prensa o sentado: 2 series de 100, pausas de hasta 10 s. De pie con 0–10 kg: 4 series, cada una con 3 bloques de 10 repeticiones + 10 s arriba.</p></details></section>
 <div class="mobileStats"><div class="box"><b id="mSets">0</b>series</div><div class="box"><b id="mReps">0</b>reps</div><div class="box"><b id="mVol">0 kg</b>volumen</div></div>
 <div id="prevBanner" class="prevBanner"></div>
 <div class="tablehead"><div class="left">EJERCICIO Y TÉCNICA</div><div>SERIES · OBJETIVO · REGISTRO</div><div>VOLUMEN</div><div>NOTAS</div></div>
@@ -104,14 +104,14 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:
 
 <div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">Cerrar</button><div id="modalContent"></div></div></div>
 
-<script src="hipertrofia.js"></script><script src="bombeo.js"></script><script src="editor.js"></script><script>
+<script src="hipertrofia.js"></script><script src="editor.js"></script><script>
 const BASE="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 const planId=localStorage.getItem("gymPlan") in window.planes ? localStorage.getItem("gymPlan") : "hipertrofia";
 const workouts=window.planes[planId];
 const focuses=Object.fromEntries(Object.keys(workouts).map(d=>[d,d.slice(3)]));
 const D=Object.keys(workouts);
 const $=id=>document.getElementById(id);
-let day=localStorage.getItem((planId==="bombeo"?"galactico_v57_day":"gym_"+planId+"_day"))||D[0];
+let day=localStorage.getItem(("gym_"+planId+"_day"))||D[0];
 if(!D.includes(day)) day=D[0];
 let timer={remaining:0,target:0,interval:null,running:false,name:""};
 
@@ -129,7 +129,7 @@ function exerciseHistory(name){let out=[];hist().forEach(s=>{let e=s.exercises?.
 function exercisePR(name){let maxW=0,maxV=0,maxReps=0;exerciseHistory(name).forEach(x=>{let ev=0;x.exercise.sets.forEach(s=>{maxW=Math.max(maxW,+s.w||0);maxReps=Math.max(maxReps,+s.r||0);ev+=(+s.w||0)*(+s.r||0)});maxV=Math.max(maxV,ev)});return{maxW,maxV,maxReps}}
 function parseRest(txt){let nums=(txt.match(/\d+/g)||[]).map(Number);if(!nums.length)return 90;if(nums.length===1)return nums[0];return Math.round((nums[0]+nums[1])/2)}
 function renderNav(){daytabs.innerHTML="";sideDays.innerHTML="";D.forEach(d=>{let b=document.createElement("button");b.className="daytab"+(d===day?" active":"");b.textContent=d.split(' ')[0]+' · '+focuses[d];b.title=d;b.onclick=()=>switchDay(d);daytabs.appendChild(b);let s=document.createElement("button");s.className="navday"+(d===day?" active":"");s.innerHTML=d+"<small>"+focuses[d]+"</small>";s.onclick=()=>switchDay(d);sideDays.appendChild(s)})}
-function switchDay(d){saveDraft();day=d;localStorage.setItem((planId==="bombeo"?"galactico_v57_day":"gym_"+planId+"_day"),d);renderNav();render()}
+function switchDay(d){saveDraft();day=d;localStorage.setItem(("gym_"+planId+"_day"),d);renderNav();render()}
 function previousExercise(prev,name){return prev?.exercises?.find(e=>e.name===name)||null}
 function currentExerciseVolume(i){let e=workouts[day][i],v=0;for(let s=1;s<=e.sets;s++)v+=(+$("w_"+i+"_"+s)?.value||0)*(+$("r_"+i+"_"+s)?.value||0);return v}
 function prevExerciseVolume(pe){let v=0;pe?.sets?.forEach(s=>v+=(+s.w||0)*(+s.r||0));return v}
